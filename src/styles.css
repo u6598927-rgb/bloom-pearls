@@ -163,4 +163,24 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
 }
 .card .price {
   color: #C6A36A;
+} footer {
+  background: #100D0C;
+  color: #F7F0E5;
+  border-top: 1px solid #C6A36A;
+  padding: 55px 20px;
+}
+
+footer h2,
+footer h3 {
+  color: #C6A36A;
+}
+
+footer a {
+  color: #F7F0E5;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+footer a:hover {
+  color: #C6A36A;
 }
