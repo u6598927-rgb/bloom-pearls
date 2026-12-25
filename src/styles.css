@@ -136,3 +136,15 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
 .hero p {
   color: #F7F0E5;
 }
+.band {
+  background: #211815;
+  color: #F7F0E5;
+  border-top: 1px solid #C6A36A55;
+  border-bottom: 1px solid #C6A36A55;
+  padding: 40px 20px;
+}
+
+.band h2,
+.band h3 {
+  color: #C6A36A;
+}
