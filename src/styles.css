@@ -122,4 +122,17 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
   padding: 8px 12px;
   cursor: pointer;
 }
+.hero {
+  background: #100D0C;
+  color: #F7F0E5;
+  border-bottom: 1px solid #C6A36A66;
+  padding: 50px 0;
+}
 
+.hero h1 {
+  color: #C6A36A;
+}
+
+.hero p {
+  color: #F7F0E5;
+}
