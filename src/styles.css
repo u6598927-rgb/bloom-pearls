@@ -192,4 +192,18 @@ footer a {
 
 footer a:hover {
   color: #C6A36A;
+} .hero {
+  background: linear-gradient(135deg, #100D0C, #211815) !important;
+  color: #F7F0E5;
+  padding: 80px 0;
+  border-bottom: 1px solid #C6A36A;
 }
+
+.hero h1 {
+  color: #C6A36A;
+}
+
+.hero p {
+  color: #F7F0E5;
+}
+
