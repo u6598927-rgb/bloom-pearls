@@ -93,5 +93,16 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
   background: #100D0C;
   border-bottom: 1px solid #C6A36A66;
   padding: 14px 4vw;
+} .links a {
+  color: #F7F0E5;
+  text-decoration: none;
+  transition: color .3s ease;
 }
+
+.links a:hover,
+.links a[aria-current] {
+  color: #C6A36A;
+  border-bottom: 1px solid #C6A36A;
+}
+
 
