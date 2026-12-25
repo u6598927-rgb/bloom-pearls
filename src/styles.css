@@ -148,3 +148,19 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
 .band h3 {
   color: #C6A36A;
 }
+.card {
+  background: #211815;
+  color: #F7F0E5;
+  border: 1px solid #C6A36A55;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #00000055;
+  padding: 18px;
+}
+
+.card h2,
+.card h3 {
+  color: #C6A36A;
+}
+.card .price {
+  color: #C6A36A;
+}
