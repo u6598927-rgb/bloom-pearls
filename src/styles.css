@@ -179,6 +179,15 @@ footer a {
   color: #F7F0E5;
   text-decoration: none;
   transition: .3s ease;
+}.card .art {
+  border: 1px solid #C6A36A;
+  border-radius: 8px;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+
+.card:hover .art {
+  transform: scale(1.03);
 }
 
 footer a:hover {
