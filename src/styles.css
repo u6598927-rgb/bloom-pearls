@@ -206,4 +206,6 @@ footer a:hover {
 .hero p {
   color: #F7F0E5;
 }
-
+body {
+  background: red !important;
+}
