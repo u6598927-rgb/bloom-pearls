@@ -1,6 +1,7 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
-*{box-sizing:border-box}xbody {
+*{box-sizing:border-box}
+body {
   margin: 0;
   background: #100D0C;
   color: #F7F0E5;
@@ -11,7 +12,7 @@ a {
   color: inherit;
 }
 
-h1, h2, h3 { {
+h1, h2, h3  {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 500;
   line-height: 1.1;
