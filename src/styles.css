@@ -8,7 +8,12 @@
 };
 }}a{color:inherit}
 h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1;margin:.3em 0}h1{font-size:clamp(3rem,8vw,6rem)}h1.small{font-size:2.8rem}h2{font-size:clamp(2rem,4.5vw,3.2rem)}h3{font-size:1.5rem}
-.logo,.script{font-family:'Dancing Script',cursive;font-weight:400;text-decoration:none;color:#84456F}.logo{font-size:2.1rem}.script{font-size:2.4rem;margin:0}
+.logo,.script {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  text-decoration: none;
+  color: #C6A36A;
+}.logo{font-size:2.1rem}.script{font-size:2.4rem;margin:0}
 :focus-visible{outline:2px solid #4A1238;outline-offset:3px}
 .wrap{width:min(1140px,100% - 36px);margin:80px auto}.narrow{width:min(660px,100% - 36px);margin:70px auto}.center,.heading,.band{text-align:center}.heading{margin-bottom:36px}
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:8px 4vw;background:#FFFDF8f2;border-bottom:1px solid #B48A3E66;flex-wrap:wrap}
