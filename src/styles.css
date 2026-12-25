@@ -10,7 +10,27 @@ h1,h2,h3{font-family:'Cormorant Garamond',serif;font-weight:600;line-height:1.1;
 .wrap{width:min(1140px,100% - 36px);margin:80px auto}.narrow{width:min(660px,100% - 36px);margin:70px auto}.center,.heading,.band{text-align:center}.heading{margin-bottom:36px}
 .nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:8px 4vw;background:#FFFDF8f2;border-bottom:1px solid #B48A3E66;flex-wrap:wrap}
 .links{display:flex;gap:26px;margin:auto}.links a{text-decoration:none}.links a[aria-current]{border-bottom:1px solid #B48A3E}.bag{display:flex;gap:4px}.burger{display:none;background:none;border:0;color:inherit}
-.btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;border:1px solid #84456F;background:#84456F;color:#FFFDF8;border-radius:99px;padding:11px 24px;font:400 1rem Jost,sans-serif;text-decoration:none;cursor:pointer;transition:.25s}.btn:hover{background:#4A1238;color:#fff}.line{background:transparent;color:#4A1238}.off{background:#eee0da;color:#4A1238;pointer-events:none}
+.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--gold);
+  background: var(--plum);
+  color: var(--white);
+  border-radius: 99px;
+  padding: 12px 26px;
+  font: 400 1rem Jost, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.btn:hover {
+  background: var(--gold);
+  color: var(--plum);
+  transform: translateY(-2px);
+}}.line{background:transparent;color:#4A1238}.off{background:#eee0da;color:#4A1238;pointer-events:none}
 .link{background:none;border:0;text-decoration:underline;font:inherit;color:inherit;cursor:pointer}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.mid{justify-content:center;gap:22px}
 .hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 40%,#f3d9db,transparent 55%);padding:30px 0;border-bottom:1px solid #B48A3E66}.hero .wrap{position:relative;margin-block:40px}
 .sprig{position:absolute;width:clamp(120px,20vw,260px)}.tl{width:150px;top:-50px;left:-50px;transform:rotate(90deg);opacity:.6}.br{right:-10px;bottom:-10px;transform:rotate(-90deg)}
