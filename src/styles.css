@@ -68,4 +68,25 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
 @media(max-width:860px){.burger{display:block}.bag{margin-left:auto}.links{display:none;order:5;width:100%;flex-direction:column;gap:10px;padding:10px 0}.links.open{display:flex}.split{grid-template-columns:minmax(0,1fr);gap:28px}.circles,.circles.big,.gallery{grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .herologo{display:block;width:min(540px,100%);margin:auto;border-radius:24px}.brand{display:flex;align-items:center;gap:8px}.brand img{width:52px;height:52px;border-radius:50%}.footlogo{width:min(260px,80%);border-radius:18px}.hero{background:#FBF2E9}.script{font-size:1.5rem}.sprig{display:none}
-@media(max-width:860px){.hero .split>img{order:-1}}
+@media(max-width:860px){.hero .split>img{order:-1}}.btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #C6A36A;
+  background: #C6A36A;
+  color: #100D0C;
+  border-radius: 4px;
+  padding: 13px 28px;
+  font: 500 0.9rem 'Manrope', sans-serif;
+  letter-spacing: 1px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.btn:hover {
+  background: transparent;
+  color: #C6A36A;
+  transform: translateY(-2px);
+}
