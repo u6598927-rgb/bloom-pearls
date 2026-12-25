@@ -89,4 +89,9 @@ main{animation:in .6s}@keyframes in{from{opacity:0}}
   background: transparent;
   color: #C6A36A;
   transform: translateY(-2px);
+} .nav {
+  background: #100D0C;
+  border-bottom: 1px solid #C6A36A66;
+  padding: 14px 4vw;
 }
+
