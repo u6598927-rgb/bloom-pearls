@@ -1,19 +1,27 @@
+
 export const SITE = {
-  whatsapp: '923021714255',
+  whatsapp: '',
   email: 'hello@example.com',
-  instagram: 'https://www.instagram.com/bloom.pearls?hvrq=aWJ5azZpdjZyb242'
+  instagram: ''
 };
 
 export const colors = {
   Blush: '#E8C1C4',
   Mauve: '#9A5A8C',
-  Ivory: '#FBF7F0',
+  Ivory: '#F6E7D2',
   Plum: '#5E1F4B',
   Red: '#A8324A'
 };
 
 const p = (id, name, cat, art, color, text) => ({
-  id, name, cat, art, color, text, price: null, image: ''
+  id,
+  name,
+  cat,
+  art,
+  color,
+  text,
+  price: null,
+  image: ''
 });
 
 export const cats = [
@@ -27,26 +35,34 @@ export const cats = [
 
 export const products = [
   p('rose-gajra', 'Rose Whisper Gajra', cats[0], 'ring', 'Blush',
-    'A soft floral gajra threaded with pearls.'),
+    'A soft floral gajra threaded with pearls, made in the colours you choose.'),
+
   p('petal-necklace', 'Petal Garland Necklace', cats[1], 'necklace', 'Mauve',
     'Handmade blossoms resting on a delicate pearl strand.'),
+
   p('name-bracelet', 'Your Story Bracelet', cats[2], 'bracelet', 'Plum',
-    'A bracelet designed around your colours and initials.'),
+    'A bracelet designed around your colours, initials or occasion.'),
+
   p('bloom-clip', 'Bloom Hair Clip', cats[3], 'clip', 'Blush',
-    'A beautiful floral accessory for your hair.'),
+    'A little cluster of flowers to finish a braid or bun.'),
+
   p('pearl-drops', 'Pearl Drop Earrings', cats[4], 'earrings', 'Ivory',
     'Graceful pearl drops with a tiny floral crown.'),
+
   p('celebration-set', 'Celebration Floral Set', cats[5], 'set', 'Red',
-    'A coordinated floral set for special occasions.')
+    'A coordinated necklace and earrings for mehndi, nikah and parties.')
 ];
 
 export const faqs = [
   ['How do I place an order?',
-   'Add your favourite pieces to the cart or send us a custom request on WhatsApp.'],
+    'Add pieces to your cart or use the custom form, then send the prepared message on WhatsApp. We confirm price, timing and delivery there.'],
+
   ['Can I choose colours?',
-   'Yes! You can choose colours according to your preference.'],
+    'Yes. Pick a colour on any product, or describe your palette in a custom request.'],
+
   ['How do I pay?',
-   'Payment details are shared directly after your order is confirmed.'],
+    'No payment is taken on this website. Payment is arranged directly after your order is confirmed.'],
+
   ['How long does an order take?',
-   'Delivery time depends on your design and occasion.']
+    'It depends on the design and date. Share your occasion date and we will confirm before you commit.']
 ];
