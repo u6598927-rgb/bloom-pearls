@@ -199,7 +199,14 @@ p { color: var(--muted); }
 .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
 .product-photo { position: relative; display: block; overflow: hidden; background: var(--cream); }
 .product-photo .flower-art { min-height: 310px; }
-.product-photo .product-image { height: 310px; transition: transform .5s; }
+.product-photo.product-image {
+  width: 100%;
+  height: 310px;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  transition: transform .5s;
+}
 .product-card:hover .product-photo .product-image { transform: scale(1.04); }
 .photo-label {
   position: absolute; left: 14px; bottom: 14px; padding: 6px 11px;

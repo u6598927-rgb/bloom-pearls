@@ -13,15 +13,8 @@ export const colors = {
   Red: '#A8324A'
 };
 
-const p = (id, name, cat, art, color, text) => ({
-  id,
-  name,
-  cat,
-  art,
-  color,
-  text,
-  price: null,
-  image: ''
+const p = (id, name, cat, art, color, text, image = '') => ({
+  id, name, cat, art, color, text, price: null, image
 });
 
 export const cats = [
@@ -34,23 +27,24 @@ export const cats = [
 ];
 
 export const products = [
-  p('rose-gajra', 'Rose Whisper Gajra', cats[0], 'ring', 'Blush',
-    'A soft floral gajra threaded with pearls, made in the colours you choose.'),
+ p('rose-gajra', 'Rose Whisper Gajra', cats[0], 'ring', 'Blush',
+  'A soft floral gajra threaded with pearls, made in the colours you choose.',
+  '/products/rose-gajra.webp.jpeg'),
 
-  p('petal-necklace', 'Petal Garland Necklace', cats[1], 'necklace', 'Mauve',
-    'Handmade blossoms resting on a delicate pearl strand.'),
+p('petal-necklace', 'Petal Garland Necklace', cats[1], 'necklace', 'Mauve',
+  'Handmade blossoms resting on a delicate pearl strand.',
+  '/products/petal%20jewelery%20set.jpeg'),
 
-  p('name-bracelet', 'Your Story Bracelet', cats[2], 'bracelet', 'Plum',
-    'A bracelet designed around your colours, initials or occasion.'),
-
-  p('bloom-clip', 'Bloom Hair Clip', cats[3], 'clip', 'Blush',
-    'A little cluster of flowers to finish a braid or bun.'),
-
+ p('name-bracelet', 'Your Story Bracelet', cats[2], 'bracelet', 'Plum',
+  'A bracelet designed around your colours, initials or occasion.',
+  '/products/name%20bracelet.jpeg'),
   p('pearl-drops', 'Pearl Drop Earrings', cats[4], 'earrings', 'Ivory',
-    'Graceful pearl drops with a tiny floral crown.'),
-
+  'Graceful pearl drops with a tiny floral crown.',
+  '/products/pearl-drops.webp.jpeg'),
   p('celebration-set', 'Celebration Floral Set', cats[5], 'set', 'Red',
-    'A coordinated necklace and earrings for mehndi, nikah and parties.')
+  'A coordinated necklace and earrings for mehndi, nikah and parties.',
+  '/products/celebration-set.webp.jpeg')
+
 ];
 
 export const faqs = [
