@@ -173,7 +173,7 @@ function Home({ add }) {
         <div className="category-grid">
           {cats.map((cat, i) => (
             <a className="category-card" href={`#/shop/${i}`} key={cat}>
-              <ProductImage product={products[i]} view={1} />
+              <ProductImage product={products[i % products.length]} view={1} />
               <span>{cat}</span>
               <ArrowRight size={17} />
             </a>
@@ -189,7 +189,7 @@ function Home({ add }) {
       </section>
 
       <section className="editorial">
-        <div className="editorial-image"><ProductImage product={products[5]} view={2} /></div>
+        <div className="editorial-image"><ProductImage product={products[4]} view={2} /></div>
         <div className="editorial-copy">
           <span className="eyebrow">A BLOOM PEARLS STORY</span>
           <h2>Made slowly.<br /><em>Made with feeling.</em></h2>
@@ -594,3 +594,4 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(<App />);
+
