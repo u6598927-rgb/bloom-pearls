@@ -494,15 +494,11 @@ function Contact() {
     </section>
   );
 }
-
 const navigation = [
   ['shop', 'Shop'],
-  ['shop/0', 'Customizable Gajray'],
-  ['shop/1', 'Handmade Jewellery'],
-  ['shop/2', 'Customized Jewellery'],
-  ['shop/3', 'Floral Hair Accessories'],
-  ['shop/4', 'Pearl Accessories'],
-  ['shop/5', 'Special Occasion Collections'],
+  ['shop/1', 'Artificial Floral Jewellery'],
+  ['shop/3', 'Fresh Floral Jewellery'],
+  ['shop/5', 'Wedding Essentials'],
   ['contact', 'Contact']
 ];
 
