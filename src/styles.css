@@ -733,4 +733,50 @@ p {
   .mobile-menu {
     display: grid !important;
   }
+}/* Bloom Pearls Collection Sections */
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 35px auto;
+}
+
+.collection-card {
+  min-height: 90px;
+  padding: 22px;
+  background: #FBF7F0;
+  border: 1px solid #E8C1C4;
+  border-radius: 8px;
+  color: #581C2C;
+  text-decoration: none;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: .2s ease;
+}
+
+.collection-card:hover {
+  background: #F2E9DF;
+  border-color: #B99A68;
+}
+
+.collection-arrow {
+  font-size: 22px;
+}
+
+@media (max-width: 650px) {
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 25px auto;
+  }
+
+  .collection-card {
+    min-height: 70px;
+    padding: 17px;
+  }
 }

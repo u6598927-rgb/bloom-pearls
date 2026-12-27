@@ -238,7 +238,7 @@ function Home({ add }) {
   );
 }
 
-function Shop({ category, add }) {
+function Shop ({ category, add }) {
   const filtered = category === undefined
     ? products
     : products.filter(p => p.cat === cats[Number(category)]);
@@ -492,13 +492,100 @@ function Contact() {
         {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
       </div>
     </section>
+  );const collectionGroups = [
+  {
+    slug: 'artificial',
+    title: 'Artificial Floral Jewellery',
+    sections: [
+      'All Artificial Floral Jewellery',
+      'Budget-Friendly',
+      'Premium Artificial Jewellery',
+      'Long Bridal Kaleeras',
+      'Artificial Gajras',
+      'Artificial Earrings & Tikka',
+      'Artificial Hair Accessories',
+      'Artificial Garlands & Mallas'
+    ]
+  },
+  {
+    slug: 'fresh',
+    title: 'Fresh Floral Jewellery',
+    sections: [
+      'Fresh Flower Jewellery Sets',
+      'Fresh Flower Gajras',
+      'Fresh Flower Earrings & Tikka',
+      'Fresh Flower Hair Accessories'
+    ]
+  },
+  {
+    slug: 'wedding',
+    title: 'Wedding Essentials',
+    sections: [
+      'All Wedding Essentials',
+      'Nikah Pens',
+      'Nikah Dupatta',
+      'Wedding Favor & Bid Boxes',
+      'Nikah Certificates & Booklets',
+      'Doodh Pilai Glasses'
+    ]
+  }
+];
+
+function CollectionPage({ groupSlug, sectionIndex, add }) {
+  const group = collectionGroups.find(g => g.slug === groupSlug);
+
+  if (!group) return <Shop add={add} />;
+
+  const selected = sectionIndex === undefined
+    ? null
+    : group.sections[Number(sectionIndex)];
+
+  const filtered = selected
+    ? selected.startsWith('All ')
+      ? products.filter(p => p.collection === group.slug)
+      : products.filter(p => p.subcategory === selected)
+    : [];
+
+  return (
+    <section className="page-section inner-page">
+      <SectionHeading
+        eyebrow="EXPLORE BLOOM PEARLS"
+        title={selected || group.title}
+        description="Discover beautiful designs for your special moments."
+      />
+
+      <div className="collection-grid">
+        {group.sections.map((section, index) => (
+          <a
+            className="collection-card"
+            key={section}
+            href={`#/collection/${group.slug}/${index}`}
+          >
+            <span>{section}</span>
+            <span className="collection-arrow">→</span>
+          </a>
+        ))}
+      </div>
+
+      {selected && (
+        <>
+          <ProductGrid list={filtered} add={add} />
+          {!filtered.length && (
+            <p className="empty">
+              New products coming soon in this collection.
+            </p>
+          )}
+        </>
+      )}
+    </section>
   );
+}
 }
 const navigation = [
   ['shop', 'Shop'],
-  ['shop/1', 'Artificial Floral Jewellery'],
-  ['shop/3', 'Fresh Floral Jewellery'],
-  ['shop/5', 'Wedding Essentials'],
+  ['collection/artificial', 'Artificial Floral Jewellery'],
+  ['collection/fresh', 'Fresh Floral Jewellery'],
+  ['collection/wedding', 'Wedding Essentials'],
   ['contact', 'Contact']
 ];
 
@@ -526,6 +613,7 @@ function App() {
   const parts = hash.replace(/^#\/?/, '').split('/');
   const page = parts[0] || '';
   const arg = parts[1];
+  const sectionArg = parts[2];
   const product = page === 'product' ? products.find(p => p.id === arg) : null;
 
   useEffect(() => {
@@ -545,6 +633,12 @@ function App() {
 
   let content;
   if (product) content = <ProductPage key={product.id} product={product} add={add} />;
+  else if (page === 'collection')
+  content = <CollectionPage
+    groupSlug={arg}
+    sectionIndex={sectionArg}
+    add={add}
+  />;
   else if (page === 'shop') content = <Shop category={arg} add={add} />;
   else if (page === 'collections') content = <Shop add={add} />;
   else if (page === 'about') content = <Story />;
