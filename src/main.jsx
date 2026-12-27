@@ -472,27 +472,53 @@ Address: ${customer.address}`;
   );
 }
 
+
 function Contact() {
   return (
-    <section className="page-section inner-page contact-page">
-      <SectionHeading eyebrow="WE WOULD LOVE TO HEAR FROM YOU"
-        title="Let's make something beautiful" description="Questions, custom ideas or a little help with your order? Send us a message." />
+    <section className="page-section inner-page">
+      <SectionHeading
+        eyebrow="WE ARE HERE FOR YOU"
+        title="Get in touch"
+        description="We'd love to help you find or create the perfect piece."
+      />
       <div className="contact-grid">
         <div>
           <h2>Say hello.</h2>
           <p>We'd love to help you find or create the perfect piece.</p>
-          <p><Mail size={17} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-          <p><Instagram size={17} /> {SITE.instagram ? <a href={SITE.instagram}>Instagram</a> : 'Instagram link coming soon'}</p>
-          <WhatsAppButton message="Hello Bloom Pearls, I have a question." label="Chat with us" />
+          <p>
+            <Mail size={17} />
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </p>
+          <p>
+            <Instagram size={17} />
+            {SITE.instagram ? (
+              <a href={SITE.instagram}>Instagram</a>
+            ) : (
+              'Instagram link coming soon'
+            )}
+          </p>
+          <WhatsAppButton
+            message="Hello Bloom Pearls, I have a question."
+            label="Chat with us"
+          />
         </div>
         <OrderForm />
       </div>
+
       <div className="faq-list">
         <SectionHeading title="A few little answers" />
-        {faqs.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
+        {faqs.map(([q, a]) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </div>
     </section>
-  );const collectionGroups = [
+  );
+}
+
+const collectionGroups = [
   {
     slug: 'artificial',
     title: 'Artificial Floral Jewellery',
@@ -580,7 +606,7 @@ function CollectionPage({ groupSlug, sectionIndex, add }) {
     </section>
   );
 }
-}
+
 const navigation = [
   ['shop', 'Shop'],
   ['collection/artificial', 'Artificial Floral Jewellery'],
@@ -588,6 +614,7 @@ const navigation = [
   ['collection/wedding', 'Wedding Essentials'],
   ['contact', 'Contact']
 ];
+
 
 function App() {
   const [hash, setHash] = useState(location.hash || '#/');
