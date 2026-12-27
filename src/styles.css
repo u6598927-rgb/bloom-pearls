@@ -714,4 +714,23 @@ p {
   object-position: center;
   padding: 0;
   transform: scale(1.15);
+}/* Final Mobile Navigation Fix */
+@media (max-width: 900px) {
+  .main-nav {
+    display: none !important;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 999;
+  }
+
+  .main-nav.open {
+    display: flex !important;
+  }
+
+  .mobile-menu {
+    display: grid !important;
+  }
 }
