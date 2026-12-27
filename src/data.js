@@ -1,8 +1,8 @@
 
 export const SITE = {
-  whatsapp: '',
-  email: 'hello@example.com',
-  instagram: ''
+  whatsapp: '923021714251',
+  email: 'bloomandpearls890@gmail.com',
+  instagram: 'https://www.instagram.com/bloom.pearls/'
 };
 
 export const colors = {
