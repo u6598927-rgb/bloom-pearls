@@ -712,6 +712,16 @@ function App() {
       </header>
 
       <main key={hash}>{content}</main>
+      <a
+  href={`https://wa.me/${SITE.whatsapp}`}
+  className="floating-whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Chat on WhatsApp"
+>
+  <MessageCircle size={25} />
+  <span>WhatsApp</span>
+</a>
 
       {toast && (
         <div className="toast">
