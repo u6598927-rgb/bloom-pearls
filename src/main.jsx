@@ -158,13 +158,21 @@ function Home({ add }) {
           <div className="hero-note"><Flower2 size={18} /> Made by hand, made for you</div>
         </div>
 
-        <div className="hero-visual">
-          <div className="hero-frame">
-            <ProductImage product={products[0]} view={1} />
-          </div>
-          <div className="hero-stamp"><span>Bloom</span><small>with love</small><Heart size={18} /></div>
-          <div className="hero-side-note">FLORAL DETAILS · TIMELESS MEMORIES</div>
-        </div>
+       <div className="hero-visual">
+  <div className="hero-frame">
+    <ProductImage product={products[0]} />
+  </div>
+
+  <div className="hero-stamp discount-stamp">
+    <span>20%</span>
+    <strong>OFF</strong>
+    <small>SPECIAL OFFER</small>
+  </div>
+
+  <div className="hero-side-note">
+    FLORAL DETAILS · TIMELESS MEMORIES
+  </div>
+</div>
       </section>
 
       <section className="page-section">
@@ -488,8 +496,14 @@ function Contact() {
 }
 
 const navigation = [
-  ['', 'Home'], ['shop', 'Shop'], ['collections', 'Collections'],
-  ['about', 'Our story'], ['custom', 'Custom order'], ['contact', 'Contact']
+  ['shop', 'Shop'],
+  ['shop/0', 'Customizable Gajray'],
+  ['shop/1', 'Handmade Jewellery'],
+  ['shop/2', 'Customized Jewellery'],
+  ['shop/3', 'Floral Hair Accessories'],
+  ['shop/4', 'Pearl Accessories'],
+  ['shop/5', 'Special Occasion Collections'],
+  ['contact', 'Contact']
 ];
 
 function App() {
