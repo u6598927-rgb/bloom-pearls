@@ -179,14 +179,22 @@ function Home({ add }) {
         <SectionHeading eyebrow="EXPLORE OUR WORLD" title="Find your kind of bloom"
           description="Little details that make every occasion feel special." />
         <div className="category-grid">
-          {cats.map((cat, i) => (
-            <a className="category-card" href={`#/shop/${i}`} key={cat}>
-              <ProductImage product={products[i % products.length]} view={1} />
-              <span>{cat}</span>
-              <ArrowRight size={17} />
-            </a>
-          ))}
-        </div>
+  {collectionGroups.map(group => {
+    const firstProduct = products.find(
+      p => p.cat === group.title || p.collection === group.title
+    ) || products[0];
+
+    return (
+      <a className="category-card"
+        href={`#/collection/${group.slug}`}
+        key={group.slug}>
+        <ProductImage product={firstProduct} view={1} />
+        <span>{group.title}</span>
+        <ArrowRight size={17} />
+      </a>
+    );
+  })}
+</div>
       </section>
 
       <section className="page-section soft-section">
@@ -565,12 +573,17 @@ function CollectionPage({ groupSlug, sectionIndex, add }) {
   const selected = sectionIndex === undefined
     ? null
     : group.sections[Number(sectionIndex)];
-
-  const filtered = selected
+const filtered = selected
     ? selected.startsWith('All ')
-      ? products.filter(p => p.collection === group.slug)
-      : products.filter(p => p.subcategory === selected)
-    : [];
+      ? products.filter(p => p.cat === group.title || p.collection === group.title)
+      : products.filter(p =>
+          p.subcategory === selected &&
+          (p.cat === group.title || p.collection === group.title)
+        )
+    : products.filter(p =>
+        p.cat === group.title || p.collection === group.title
+      );
+  
 
   return (
     <section className="page-section inner-page">
