@@ -1,9 +1,10 @@
+
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ShoppingBag, Menu, X, MessageCircle,
-  Instagram, Mail, ArrowRight, Heart,
-  Flower2, ChevronDown, Sparkles
+  Instagram, Mail, ArrowRight, ArrowDown, Heart,
+  Flower2, ChevronDown, Sparkles, Truck, Wallet, Zap
 } from 'lucide-react';
 
 import { SITE, colors, cats, products, faqs } from './data';
@@ -140,77 +141,162 @@ function ProductGrid({ list, add }) {
 }
 
 function Home({ add }) {
+  const whatsappMessage =
+    'Hello Bloom Pearls! I want to order a handmade gajra. Please help me match it with my dress colour.';
+
   return (
     <>
-      <div className="announcement">
-        A little beauty, handmade with love <span>✿</span> Custom orders welcome
-      </div>
+      <section className="hero hero-premium">
 
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">THE ART OF HANDMADE BEAUTY</span>
-          <h1>Wear a little<br /><em>piece of bloom.</em></h1>
-          <p>Delicate floral jewellery and timeless accessories, thoughtfully handcrafted for your most beautiful moments.</p>
-          <div className="hero-actions">
-            <a className="button" href="#/shop">Discover the collection <ArrowRight size={16} /></a>
-            <a className="simple-link" href="#/custom">Create your own</a>
+        <div className="hero-visual">
+          <div className="hero-frame">
+            <ProductImage product={products[0]} />
           </div>
-          <div className="hero-note"><Flower2 size={18} /> Made by hand, made for you</div>
+
+          <div className="hero-stamp discount-stamp">
+            <span>20%</span>
+            <strong>OFF</strong>
+            <small>SPECIAL OFFER</small>
+          </div>
+
+          <div className="hero-side-note">
+            HANDMADE WITH LOVE · BLOOM PEARLS
+          </div>
         </div>
 
-       <div className="hero-visual">
-  <div className="hero-frame">
-    <ProductImage product={products[0]} />
-  </div>
+        <div className="hero-copy">
+         <span className="eyebrow">
+  WEDDING SEASON SALE · BLOOM PEARLS
+</span>
 
-  <div className="hero-stamp discount-stamp">
-    <span>20%</span>
-    <strong>OFF</strong>
-    <small>SPECIAL OFFER</small>
-  </div>
+<h1>
+  Complete Floral<br />
+  <em>Jewellery Sets</em>
+</h1>
 
-  <div className="hero-side-note">
-    FLORAL DETAILS · TIMELESS MEMORIES
-  </div>
-</div>
+          <p className="hero-description">
+            Make your special moments more beautiful with our
+            handmade floral gajras, thoughtfully created for
+            Mehndi, Mayun, Haldi, Baraat and Nikah celebrations.
+          </p>
+
+          <div className="hero-colour-note">
+            <Flower2 size={22} />
+            <div>
+              <strong>70+ beautiful colours</strong>
+              <span>
+                Send us your dress colour and we will match
+                your gajra for FREE!
+              </span>
+            </div>
+          </div>
+
+          <div className="hero-benefits">
+
+            <div className="hero-benefit">
+              <Truck size={22} />
+              <div>
+                <strong>FREE DELIVERY</strong>
+                <span>Orders above Rs. 2,000</span>
+              </div>
+            </div>
+
+            <div className="hero-benefit">
+              <Wallet size={22} />
+              <div>
+                <strong>EASY PAYMENT</strong>
+                <span>Rs. 1,000 advance, balance COD</span>
+              </div>
+            </div>
+
+            <div className="hero-benefit">
+              <Zap size={22} />
+              <div>
+                <strong>EXPRESS DELIVERY</strong>
+                <span>Available for Rs. 750</span>
+              </div>
+            </div>
+
+          </div>
+
+          <div className="hero-actions">
+            <a
+              className="button hero-shop-button"
+              href="#featured-collection"
+              onClick={e => {
+                e.preventDefault();
+                document.getElementById('featured-collection')?.scrollIntoView({
+                  behavior: 'smooth',
+                  block: 'start'
+                });
+              }}
+            >
+              SHOP THE COLLECTION <ArrowDown size={17} />
+            </a>
+
+            <a
+              className="button button-outline hero-whatsapp-button"
+              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(whatsappMessage)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <MessageCircle size={18} />
+              ASK ON WHATSAPP
+            </a>
+          </div>
+
+          <div className="hero-note">
+            <Flower2 size={17} />
+            Made by hand, made especially for you.
+          </div>
+        </div>
+
       </section>
 
       <section className="page-section">
         <SectionHeading eyebrow="EXPLORE OUR WORLD" title="Find your kind of bloom"
           description="Little details that make every occasion feel special." />
         <div className="category-grid">
-  {collectionGroups.map(group => {
-    const firstProduct = products.find(
-      p => p.cat === group.title || p.collection === group.title
-    ) || products[0];
+          {collectionGroups.map(group => {
+            const firstProduct = products.find(
+              p => p.cat === group.title || p.collection === group.title
+            ) || products[0];
 
-    return (
-      <a className="category-card"
-        href={`#/collection/${group.slug}`}
-        key={group.slug}>
-        <ProductImage product={firstProduct} view={1} />
-        <span>{group.title}</span>
-        <ArrowRight size={17} />
-      </a>
-    );
-  })}
-</div>
+            return (
+              <a className="category-card"
+                href={`#/collection/${group.slug}`}
+                key={group.slug}>
+                <ProductImage product={firstProduct} view={1} />
+                <span>{group.title}</span>
+                <ArrowRight size={17} />
+              </a>
+            );
+          })}
+        </div>
       </section>
 
-      <section className="page-section soft-section">
+      <section className="page-section soft-section" id="featured-collection">
         <SectionHeading eyebrow="LOVED BY YOU" title="Pieces to fall for"
           description="Thoughtful handmade pieces for everyday elegance and special celebrations." />
         <ProductGrid list={products.slice(0, 3)} add={add} />
-        <div className="section-action"><a className="button" href="#/shop">Shop all pieces <ArrowRight size={16} /></a></div>
+        <div className="section-action">
+          <a className="button" href="#/shop">
+            Shop all pieces <ArrowRight size={16} />
+          </a>
+        </div>
       </section>
 
       <section className="editorial">
-        <div className="editorial-image"><ProductImage product={products[4]} view={2} /></div>
+        <div className="editorial-image">
+          <ProductImage product={products[4]} view={2} />
+        </div>
         <div className="editorial-copy">
           <span className="eyebrow">A BLOOM PEARLS STORY</span>
           <h2>Made slowly.<br /><em>Made with feeling.</em></h2>
           <p>Handmade jewellery carries a quiet kind of beauty. Each petal is placed and every pearl is threaded with care, so your piece feels personal from the very first moment.</p>
-          <a className="button" href="#/about">Our story <ArrowRight size={16} /></a>
+          <a className="button" href="#/about">
+            Our story <ArrowRight size={16} />
+          </a>
         </div>
       </section>
 
@@ -221,7 +307,9 @@ function Home({ add }) {
           <Flower2 size={42} />
           <h2>Your colours. Your story. Your bloom.</h2>
           <p>From mehndi and weddings to little everyday celebrations, let's design something special together.</p>
-          <a className="button" href="#/custom">Start a custom order <ArrowRight size={16} /></a>
+          <a className="button" href="#/custom">
+            Start a custom order <ArrowRight size={16} />
+          </a>
         </div>
       </section>
 
@@ -246,7 +334,7 @@ function Home({ add }) {
   );
 }
 
-function Shop ({ category, add }) {
+function Shop({ category, add }) {
   const filtered = category === undefined
     ? products
     : products.filter(p => p.cat === cats[Number(category)]);
@@ -480,7 +568,6 @@ Address: ${customer.address}`;
   );
 }
 
-
 function Contact() {
   return (
     <section className="page-section inner-page">
@@ -573,7 +660,8 @@ function CollectionPage({ groupSlug, sectionIndex, add }) {
   const selected = sectionIndex === undefined
     ? null
     : group.sections[Number(sectionIndex)];
-const filtered = selected
+
+  const filtered = selected
     ? selected.startsWith('All ')
       ? products.filter(p => p.cat === group.title || p.collection === group.title)
       : products.filter(p =>
@@ -583,7 +671,6 @@ const filtered = selected
     : products.filter(p =>
         p.cat === group.title || p.collection === group.title
       );
-  
 
   return (
     <section className="page-section inner-page">
@@ -627,7 +714,6 @@ const navigation = [
   ['collection/wedding', 'Wedding Essentials'],
   ['contact', 'Contact']
 ];
-
 
 function App() {
   const [hash, setHash] = useState(location.hash || '#/');
@@ -674,11 +760,11 @@ function App() {
   let content;
   if (product) content = <ProductPage key={product.id} product={product} add={add} />;
   else if (page === 'collection')
-  content = <CollectionPage
-    groupSlug={arg}
-    sectionIndex={sectionArg}
-    add={add}
-  />;
+    content = <CollectionPage
+      groupSlug={arg}
+      sectionIndex={sectionArg}
+      add={add}
+    />;
   else if (page === 'shop') content = <Shop category={arg} add={add} />;
   else if (page === 'collections') content = <Shop add={add} />;
   else if (page === 'about') content = <Story />;
@@ -689,7 +775,18 @@ function App() {
 
   return (
     <>
-      <div className="top-strip">HANDCRAFTED WITH LOVE <span>✿</span> MADE FOR YOUR SPECIAL MOMENTS</div>
+      <div className="top-strip">
+        <div className="offer-slider">
+          <div className="offer-track">
+            <div className="offer-line">✿ BIGGEST DISCOUNT EVER — FLAT 20% OFF ✿</div>
+            <div className="offer-line">✿ FREE DELIVERY ON ORDERS ABOVE RS. 2,000 ✿</div>
+            <div className="offer-line">✿ MAKE EVERY MOMENT SPECIAL — SHOP YOUR FAVOURITES ✿</div>
+            <div className="offer-line">✿ HANDCRAFTED FLORAL BEAUTY — MADE JUST FOR YOU ✿</div>
+            <div className="offer-line">✿ LIMITED-TIME OFFER — DON'T MISS OUT! ✿</div>
+          </div>
+        </div>
+      </div>
+
       <header className="site-header">
         <a className="brand-logo" href="#/">
           <img src={logoSmall} alt="Bloom Pearls" />
@@ -712,16 +809,17 @@ function App() {
       </header>
 
       <main key={hash}>{content}</main>
+
       <a
-  href={`https://wa.me/${SITE.whatsapp}`}
-  className="floating-whatsapp"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Chat on WhatsApp"
->
-  <MessageCircle size={25} />
-  <span>WhatsApp</span>
-</a>
+        href={`https://wa.me/${SITE.whatsapp}`}
+        className="floating-whatsapp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+      >
+        <MessageCircle size={25} />
+        <span>WhatsApp</span>
+      </a>
 
       {toast && (
         <div className="toast">
@@ -748,4 +846,3 @@ function App() {
 }
 
 createRoot(document.getElementById('root')).render(<App />);
-

@@ -803,4 +803,878 @@ p {
 
 .floating-whatsapp svg {
   color: #fff;
+}/* Bloom Pearls Rotating Offers */
+
+.top-strip {
+  height: 38px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--plum);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.offer-slider {
+  width: 100%;
+  height: 38px;
+  overflow: hidden;
+  position: relative;
+}
+
+.offer-track {
+  display: flex;
+  flex-direction: column;
+  animation: offerRotate 25s infinite;
+}
+
+.offer-line {
+  height: 38px;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+@keyframes offerRotate {
+  0%, 16% { transform: translateY(0); }
+  20%, 36% { transform: translateY(-38px); }
+  40%, 56% { transform: translateY(-76px); }
+  60%, 76% { transform: translateY(-114px); }
+  80%, 96% { transform: translateY(-152px); }
+  100% { transform: translateY(0); }
+}
+
+@media (max-width: 650px) {
+  .top-strip {
+    font-size: 0.58rem;
+    letter-spacing: 0.4px;
+  }
+
+  .offer-line {
+    padding: 0 5px;
+  }
+}.top-strip {
+  background: #713B50;
+  color: #F5D98E;
+  font-weight: 800;
+}
+
+.offer-line {
+  color: #F5D98E;
+  font-weight: 800;
+  text-shadow: 0 1px 2px rgba(0,0,0,.15);
+}/* ===== BLOOM PEARLS PREMIUM HERO ===== */
+
+.hero.hero-premium {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(35px, 5vw, 75px);
+  padding: 65px clamp(24px, 7vw, 100px);
+  background:
+    radial-gradient(circle at 10% 20%, #F2DDE0 0, transparent 38%),
+    linear-gradient(120deg, #F8EDE9, #FBF7F2 55%, #EBD9D6);
+}
+
+.hero-premium .hero-visual {
+  grid-column: 1;
+  grid-row: 1;
+  width: min(100%, 490px);
+  justify-self: center;
+}
+
+.hero-premium .hero-copy {
+  grid-column: 2;
+  grid-row: 1;
+  max-width: 620px;
+}
+
+.hero-premium .hero-frame {
+  padding: 10px;
+  border: 2px solid var(--gold);
+  border-radius: 240px 240px 18px 18px;
+  background: #FFFDF9;
+  box-shadow: 0 18px 50px rgba(65, 18, 32, .15);
+}
+
+.hero-premium .hero-frame .product-image {
+  width: 100%;
+  height: 500px;
+  min-height: 0;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 225px 225px 10px 10px;
+}
+
+.hero-premium .hero-copy .eyebrow {
+  color: #87505D;
+  letter-spacing: 2.2px;
+}
+
+.hero-premium h1 {
+  color: #581C2C;
+  font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+  line-height: .98;
+  margin: 19px 0;
+}
+
+.hero-premium h1 em {
+  color: #986276;
+}
+
+.hero-premium .hero-description {
+  color: #49323A;
+  font-size: .98rem;
+  line-height: 1.8;
+  max-width: 540px;
+}
+
+.hero-colour-note {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 23px;
+  padding: 15px 17px;
+  border-left: 3px solid var(--gold);
+  background: rgba(255,255,255,.65);
+  color: #713B50;
+}
+
+.hero-colour-note > svg {
+  flex-shrink: 0;
+  color: #986276;
+}
+
+.hero-colour-note strong,
+.hero-colour-note span {
+  display: block;
+}
+
+.hero-colour-note strong {
+  color: #581C2C;
+  font-size: .88rem;
+}
+
+.hero-colour-note span {
+  margin-top: 3px;
+  color: #70545D;
+  font-size: .78rem;
+}
+
+.hero-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.hero-benefit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-height: 120px;
+  padding: 13px 10px;
+  border: 1px solid rgba(185,154,104,.55);
+  border-radius: 10px;
+  background: rgba(255,255,255,.62);
+}
+
+.hero-benefit svg {
+  color: #87505D;
+  margin-bottom: 3px;
+}
+
+.hero-benefit strong {
+  color: #581C2C;
+  font-size: .66rem;
+  letter-spacing: .5px;
+}
+
+.hero-benefit span {
+  color: #70545D;
+  font-size: .68rem;
+  line-height: 1.45;
+}
+
+.hero-premium .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.hero-shop-button {
+  min-height: 55px;
+  padding: 14px 27px;
+  border: 1px solid #B99A68;
+  border-radius: 5px;
+  background: #581C2C;
+  color: #F8E6B9;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  box-shadow: 0 7px 18px rgba(65,18,32,.17);
+}
+
+.hero-shop-button:hover {
+  background: #783747;
+  border-color: #B99A68;
+  color: white;
+}
+
+.hero-whatsapp {
+  min-height: 55px;
+  border-radius: 5px;
+  border-color: #87505D;
+  color: #581C2C;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .4px;
+}
+
+.hero-whatsapp:hover {
+  background: #783747;
+  border-color: #783747;
+  color: white;
+}
+
+.hero-premium .hero-note {
+  margin-top: 20px;
+  color: #87505D;
+  font-size: .76rem;
+}
+
+.hero-premium .discount-stamp {
+  right: -18px;
+  bottom: 35px;
+  width: 125px;
+  height: 125px;
+  background: #713B50;
+  border: 2px solid #D8B56D;
+  color: #F5D98E;
+  box-shadow: 0 8px 25px rgba(65,18,32,.22);
+}
+
+.hero-premium .discount-stamp span,
+.hero-premium .discount-stamp strong,
+.hero-premium .discount-stamp small {
+  color: #F5D98E;
+}
+
+#featured-collection {
+  scroll-margin-top: 105px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .hero.hero-premium {
+    padding: 45px 25px;
+    gap: 25px;
+  }
+
+  .hero-premium .hero-frame .product-image {
+    height: 390px;
+  }
+
+  .hero-benefits {
+    gap: 7px;
+  }
+
+  .hero-benefit {
+    padding: 10px 7px;
+  }
+
+  .hero-benefit strong {
+    font-size: .59rem;
+  }
+
+  .hero-benefit span {
+    font-size: .63rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+  .hero.hero-premium {
+    display: flex;
+    flex-direction: column;
+    padding: 38px 19px 48px;
+    gap: 28px;
+  }
+
+  .hero-premium .hero-visual {
+    order: 1;
+    width: min(84%, 360px);
+    margin: 0 auto;
+  }
+
+  .hero-premium .hero-copy {
+    order: 2;
+    width: 100%;
+    text-align: center;
+  }
+
+  .hero-premium .hero-frame .product-image {
+    height: 340px;
+  }
+
+  .hero-premium h1 {
+    font-size: clamp(2.6rem, 11vw, 3.5rem);
+  }
+
+  .hero-premium .hero-description {
+    margin-inline: auto;
+    font-size: .9rem;
+  }
+
+  .hero-colour-note {
+    text-align: left;
+  }
+
+  .hero-benefits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .hero-benefit {
+    align-items: center;
+    text-align: center;
+    min-height: 118px;
+    padding: 10px 5px;
+  }
+
+  .hero-benefit strong {
+    font-size: .55rem;
+  }
+
+  .hero-benefit span {
+    font-size: .61rem;
+  }
+
+  .hero-premium .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-shop-button,
+  .hero-whatsapp {
+    width: 100%;
+    min-height: 52px;
+  }
+
+  .hero-premium .hero-note {
+    justify-content: center;
+  }
+
+  .hero-premium .discount-stamp {
+    right: -22px;
+    bottom: 22px;
+    width: 94px;
+    height: 94px;
+  }
+
+  .hero-premium .discount-stamp span {
+    font-size: 1.65rem;
+  }
+
+  .hero-premium .discount-stamp strong {
+    font-size: .95rem;
+  }
+
+  .hero-premium .discount-stamp small {
+    font-size: .48rem;
+  }
+}
+/* =========================================
+   BLOOM PEARLS - LUXURY BURGUNDY HERO
+   ========================================= */
+
+:root {
+  --ivory: #FFF8E9;
+  --cream: #F8E8D1;
+  --blush: #E8C58C;
+  --plum: #65001F;
+  --mauve: #8B1739;
+  --gold: #E8B94F;
+  --dark: #390013;
+  --muted: #F0DCCB;
+  --white: #FFF9ED;
+}
+
+/* HERO BACKGROUND */
+
+.hero.hero-premium {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 48px clamp(24px, 5.5vw, 105px);
+  box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(30px, 4vw, 75px);
+
+  background: linear-gradient(
+    115deg,
+    #570018 0%,
+    #700020 48%,
+    #4A0016 100%
+  );
+
+  border-top: 3px solid var(--gold);
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* IMAGE LEFT */
+
+.hero-premium .hero-visual {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-premium .hero-frame {
+  width: 100%;
+  height: 570px;
+  overflow: hidden;
+  border: 3px solid var(--gold);
+  border-radius: 22px;
+  background: #4A0016;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+.hero-premium .hero-frame img,
+.hero-premium .hero-frame .product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 20% GOLD BADGE */
+
+.hero-premium .discount-stamp {
+  position: absolute;
+  top: 35px;
+  right: -25px;
+
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    145deg,
+    #FFF0B7,
+    #E6B64F,
+    #C98C28
+  );
+
+  border: 5px solid #FFF4D5;
+  color: #5B001C;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+
+.hero-premium .discount-stamp span {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.hero-premium .discount-stamp strong {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.hero-premium .discount-stamp small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 5px;
+}
+
+/* RIGHT SIDE TEXT */
+
+.hero-premium .hero-copy {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  max-width: 760px;
+  color: var(--white);
+}
+
+.hero-premium .hero-copy .eyebrow {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+.hero-premium .hero-copy h1 {
+  color: #FFF6E8;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(42px, 4.2vw, 72px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -1.5px;
+  margin: 22px 0;
+}
+
+.hero-premium .hero-copy h1 em {
+  color: #FFF6E8;
+  font-style: normal;
+}
+
+.hero-premium .hero-description {
+  color: #F3DDCF;
+  font-size: 17px;
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+/* COLOUR MATCHING BOX */
+
+.hero-premium .hero-colour-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  padding: 19px 22px;
+  margin: 24px 0;
+
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(232, 185, 79, 0.65);
+  border-radius: 12px;
+
+  color: var(--gold);
+}
+
+.hero-premium .hero-colour-note svg {
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.hero-premium .hero-colour-note strong {
+  display: block;
+  color: #FFF3D8;
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.hero-premium .hero-colour-note span {
+  display: block;
+  color: #EED9CC;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* DELIVERY / PAYMENT / EXPRESS CARDS */
+
+.hero-premium .hero-benefits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 25px 0 30px;
+}
+
+.hero-premium .hero-benefit {
+  min-width: 0;
+  min-height: 120px;
+  padding: 17px 13px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(232, 185, 79, 0.65);
+  border-radius: 16px;
+
+  color: #FFF5E5;
+}
+
+.hero-premium .hero-benefit svg {
+  color: var(--gold);
+  width: 25px;
+  height: 25px;
+}
+
+.hero-premium .hero-benefit strong {
+  color: #FFF4E4;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.hero-premium .hero-benefit span {
+  color: #EED9CC;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* BUTTONS */
+
+.hero-premium .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+.hero-premium .hero-shop-button {
+  background: linear-gradient(
+    135deg,
+    #FFE5A1,
+    #E6B64F
+  ) !important;
+
+  color: #590019 !important;
+  border: 2px solid #F8D987 !important;
+  border-radius: 50px;
+
+  padding: 17px 28px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1px;
+
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.2);
+}
+
+.hero-premium .hero-shop-button:hover {
+  background: #FFF0C4 !important;
+  transform: translateY(-3px);
+}
+
+.hero-premium .hero-whatsapp-button {
+  background: transparent !important;
+  color: #FFF4E5 !important;
+  border: 1px solid var(--gold) !important;
+  border-radius: 50px;
+  padding: 16px 24px;
+}
+
+.hero-premium .hero-whatsapp-button:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* HANDMADE NOTE */
+
+.hero-premium .hero-note {
+  color: #E9C9B7;
+  margin-top: 22px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+}
+
+.hero-premium .hero-note svg {
+  color: var(--gold);
+}
+
+/* SIDE LABEL */
+
+.hero-premium .hero-side-note {
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+/* FLOATING WHATSAPP */
+
+.floating-whatsapp {
+  background: #26000D !important;
+  color: #FFF4E5 !important;
+  border: 1px solid var(--gold);
+  border-radius: 40px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+}
+
+.floating-whatsapp:hover {
+  background: #720020 !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+  .hero.hero-premium {
+    grid-template-columns: 1fr;
+    padding: 28px 22px 40px;
+    gap: 32px;
+  }
+
+  .hero-premium .hero-visual {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-premium .hero-copy {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .hero-premium .hero-frame {
+    height: 470px;
+  }
+
+  .hero-premium .discount-stamp {
+    width: 115px;
+    height: 115px;
+    right: 5px;
+    top: 15px;
+  }
+
+  .hero-premium .discount-stamp span {
+    font-size: 30px;
+  }
+
+  .hero-premium .discount-stamp strong {
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero.hero-premium {
+    padding: 20px 15px 32px;
+  }
+
+  .hero-premium .hero-frame {
+    height: 370px;
+    border-radius: 15px;
+  }
+
+  .hero-premium .hero-copy h1 {
+    font-size: 39px;
+  }
+
+  .hero-premium .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-premium .hero-benefits {
+    gap: 7px;
+  }
+
+  .hero-premium .hero-benefit {
+    padding: 12px 8px;
+    min-height: 120px;
+  }
+
+  .hero-premium .hero-benefit strong {
+    font-size: 10px;
+  }
+
+  .hero-premium .hero-benefit span {
+    font-size: 11px;
+  }
+
+  .hero-premium .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-premium .hero-actions .button {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .hero-premium .discount-stamp {
+    width: 95px;
+    height: 95px;
+  }
+
+  .hero-premium .discount-stamp span {
+    font-size: 25px;
+  }
+
+  .hero-premium .discount-stamp strong {
+    font-size: 16px;
+  }
+
+  .hero-premium .discount-stamp small {
+    font-size: 7px;
+  }
+}/* 20% OFF - BOLD DARK TEXT */
+.hero-premium .discount-stamp span {
+  color: #4A0016 !important;
+  font-family: Georgia, serif;
+  font-size: 42px !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+.hero-premium .discount-stamp strong {
+  color: #4A0016 !important;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+}
+
+.hero-premium .discount-stamp small {
+  color: #4A0016 !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px;
+}.floating-whatsapp {
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+
+.floating-whatsapp:hover {
+  background: #1DA851 !important;
+}/* MAKE WEBSITE FONTS BOLDER */
+
+body {
+  font-weight: 600;
+}
+
+p,
+span,
+a,
+button,
+label,
+input,
+textarea,
+select,
+li {
+  font-weight: 600;
+}
+
+h1, h2, h3, h4, h5, h6,
+strong,
+b {
+  font-weight: 800 !important;
+}
+
+.hero-premium .hero-copy h1 {
+  font-weight: 800 !important;
+}
+
+.hero-premium .hero-benefit strong {
+  font-weight: 800 !important;
+}
+
+.hero-premium .eyebrow {
+  font-weight: 800 !important;
 }
