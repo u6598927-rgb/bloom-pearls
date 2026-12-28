@@ -55,7 +55,7 @@ function FlowerArt({ product, color, view = 0 }) {
 }
 
 function ProductImage({ product, color, view = 0 }) {
-  if (product.image && view === 0) {
+  if (product.image) {
     return <img className="product-image" src={product.image} alt={product.name} />;
   }
 
