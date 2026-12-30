@@ -15,9 +15,27 @@ export const colors = {
 
 const img = (filename) => `${import.meta.env.BASE_URL}products/${filename}`;
 
+const getEstimatedPrice = (name, art) => {
+  const n = name.toLowerCase();
+
+  if (n.includes('bouquet')) return 3499;
+  if (n.includes('kaleera')) return 3999;
+  if (n.includes('garland') || n.includes('malla')) return 2999;
+  if (n.includes('gajra')) return 1599;
+  if (art === 'clip') return 999;
+  if (art === 'earrings') return 1299;
+  if (art === 'bracelet') return 1499;
+  if (art === 'necklace') return 2299;
+  if (art === 'ring') return 1599;
+  if (art === 'bag') return 2499;
+  if (art === 'set') return 2799;
+
+  return 1499;
+};
+
 const p = (id, name, cat, art, color, text, image = '') => ({
   id, name, cat, art, color, text,
-  price: null,
+  price: getEstimatedPrice(name, art),
   image
 });
 

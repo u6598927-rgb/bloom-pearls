@@ -1,6 +1,9 @@
 
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import PhoneInput from 'react-phone-number-input';
+import flags from 'react-phone-number-input/flags';
+import 'react-phone-number-input/style.css';
 import {
   ShoppingBag, Menu, X, MessageCircle,
   Instagram, Mail, ArrowRight, ArrowDown, Heart,
@@ -18,7 +21,26 @@ document.head.insertAdjacentHTML(
 );
 
 const money = n =>
-  n == null ? 'Price to be confirmed' : `PKR ${n.toLocaleString()}`;
+  n == null ? 'Price to be confirmed' : `Rs. ${n.toLocaleString()}`;
+
+function PriceDisplay({ price, compact = false }) {
+  const displayPrice = money(price);
+
+  return (
+    <div
+      className={`price-display ${compact ? 'price-compact' : ''}`}
+      role="group"
+      aria-label={price == null ? 'Price to be confirmed' : `Price ${displayPrice}`}
+    >
+      <span className="price-current">{displayPrice}</span>
+      {price != null && (
+        <span className="price-discount" aria-label="Special offer: 20 percent off">
+          20% OFF
+        </span>
+      )}
+    </div>
+  );
+}
 
 const loadCart = () => {
   try {
@@ -120,7 +142,7 @@ function ProductCard({ product, add }) {
         <h3><a href={`#/product/${product.id}`}>{product.name}</a></h3>
         <p>{product.text}</p>
         <div className="product-bottom">
-          <span className="price">{money(product.price)}</span>
+          <PriceDisplay price={product.price} compact />
           <button className="quick-add" onClick={() => add(product.id, product.color, 1, '')}>
             <ShoppingBag size={16} /> Add
           </button>
@@ -147,7 +169,6 @@ function Home({ add }) {
   return (
     <>
       <section className="hero hero-premium">
-
         <div className="hero-visual">
           <div className="hero-frame">
             <ProductImage product={products[0]} />
@@ -165,14 +186,14 @@ function Home({ add }) {
         </div>
 
         <div className="hero-copy">
-         <span className="eyebrow">
-  WEDDING SEASON SALE · BLOOM PEARLS
-</span>
+          <span className="eyebrow">
+            WEDDING SEASON SALE · BLOOM PEARLS
+          </span>
 
-<h1>
-  Complete Floral<br />
-  <em>Jewellery Sets</em>
-</h1>
+          <h1>
+            Complete Floral<br />
+            <em>Jewellery Sets</em>
+          </h1>
 
           <p className="hero-description">
             Make your special moments more beautiful with our
@@ -192,7 +213,6 @@ function Home({ add }) {
           </div>
 
           <div className="hero-benefits">
-
             <div className="hero-benefit">
               <Truck size={22} />
               <div>
@@ -216,7 +236,6 @@ function Home({ add }) {
                 <span>Available for Rs. 750</span>
               </div>
             </div>
-
           </div>
 
           <div className="hero-actions">
@@ -250,28 +269,41 @@ function Home({ add }) {
             Made by hand, made especially for you.
           </div>
         </div>
-
       </section>
 
       <section className="page-section">
         <SectionHeading eyebrow="EXPLORE OUR WORLD" title="Find your kind of bloom"
           description="Little details that make every occasion feel special." />
         <div className="category-grid">
-          {collectionGroups.map(group => {
-            const firstProduct = products.find(
-              p => p.cat === group.title || p.collection === group.title
-            ) || products[0];
+          <a className="category-card" href="#/collection/artificial">
+            <img
+              className="product-image"
+              src={`${import.meta.env.BASE_URL}products/bloom-artificial-card.jpg`}
+              alt="Artificial Floral Jewellery"
+            />
+            <span>Artificial Floral Jewellery</span>
+            <ArrowRight size={17} />
+          </a>
 
-            return (
-              <a className="category-card"
-                href={`#/collection/${group.slug}`}
-                key={group.slug}>
-                <ProductImage product={firstProduct} view={1} />
-                <span>{group.title}</span>
-                <ArrowRight size={17} />
-              </a>
-            );
-          })}
+          <a className="category-card" href="#/collection/fresh">
+            <img
+              className="product-image"
+              src={`${import.meta.env.BASE_URL}products/bloom-fresh-card.jpg`}
+              alt="Fresh Floral Jewellery"
+            />
+            <span>Fresh Floral Jewellery</span>
+            <ArrowRight size={17} />
+          </a>
+
+          <a className="category-card" href="#/collection/wedding">
+            <img
+              className="product-image"
+              src={`${import.meta.env.BASE_URL}products/bloom-wedding-card.jpg`}
+              alt="Wedding Essentials"
+            />
+            <span>Wedding Essentials</span>
+            <ArrowRight size={17} />
+          </a>
         </div>
       </section>
 
@@ -376,7 +408,7 @@ function ProductPage({ product, add }) {
         <div className="detail-copy">
           <span className="eyebrow">{product.cat}</span>
           <h1>{product.name}</h1>
-          <p className="price detail-price">{money(product.price)}</p>
+          <PriceDisplay price={product.price} />
           <p>{product.text}</p>
           <div className="choice-block">
             <strong>Choose your colour: {color}</strong>
@@ -431,10 +463,16 @@ function Story() {
   );
 }
 
+/* UPDATED ORDER FORM */
 function OrderForm({ custom = false }) {
   const [values, setValues] = useState({
-    name: '', phone: '', occasion: '', color: '', message: ''
+    name: '',
+    occasion: '',
+    color: '',
+    message: ''
   });
+
+  const [phoneValue, setPhoneValue] = useState('');
   const [prepared, setPrepared] = useState(false);
 
   const update = (key, value) => {
@@ -444,47 +482,98 @@ function OrderForm({ custom = false }) {
 
   const submit = e => {
     e.preventDefault();
-    if (!values.name.trim() || !values.phone.trim() ||
+
+    if (
+      !values.name.trim() ||
+      !phoneValue ||
       values.message.trim().length < 5 ||
-      (custom && (!values.occasion || !values.color))) {
+      (custom && (!values.occasion || !values.color))
+    ) {
       alert('Please complete all required fields.');
       return;
     }
+
     setPrepared(true);
   };
 
   const message = `Hello Bloom Pearls!
 Name: ${values.name}
-Phone: ${values.phone}
+Phone: ${phoneValue}
 ${custom ? `Occasion: ${values.occasion}\nPreferred colour: ${values.color}\n` : ''}
 Message: ${values.message}`;
 
   return (
     <form className="order-form" onSubmit={submit}>
-      <label>Your name<input required value={values.name}
-        onChange={e => update('name', e.target.value)} /></label>
-      <label>Phone / WhatsApp<input required value={values.phone}
-        onChange={e => update('phone', e.target.value)} /></label>
-      {custom && <>
-        <label>Occasion
-          <select required value={values.occasion} onChange={e => update('occasion', e.target.value)}>
-            <option value="">Choose an occasion</option>
-            {['Mehndi', 'Nikah / Wedding', 'Eid', 'Birthday', 'Party', 'Everyday', 'Other'].map(x => <option key={x}>{x}</option>)}
-          </select>
-        </label>
-        <label>Preferred colour
-          <select required value={values.color} onChange={e => update('color', e.target.value)}>
-            <option value="">Choose a colour</option>
-            {[...Object.keys(colors), 'Other'].map(x => <option key={x}>{x}</option>)}
-          </select>
-        </label>
-      </>}
-      <label>{custom ? 'Describe your design' : 'Your message'}
-        <textarea required minLength="5" rows="5" value={values.message}
-          onChange={e => update('message', e.target.value)} />
+      <label>Your name
+        <input
+          className="name-center-input"
+          required
+          value={values.name}
+          onChange={e => update('name', e.target.value)}
+          placeholder="Enter your full name"
+        />
       </label>
-      <button className="button">Prepare message</button>
-      {prepared && <WhatsAppButton message={message} label="Send message on WhatsApp" />}
+
+      <label>Phone / WhatsApp
+        <PhoneInput
+          international
+          defaultCountry="PK"
+          countryCallingCodeEditable={false}
+          value={phoneValue}
+          onChange={value => {
+            setPhoneValue(value || '');
+            setPrepared(false);
+          }}
+          flags={flags}
+          required
+          placeholder="Enter phone number"
+        />
+      </label>
+
+      {custom && (
+        <>
+          <label>Occasion
+            <select required value={values.occasion}
+              onChange={e => update('occasion', e.target.value)}>
+              <option value="">Choose an occasion</option>
+              {[
+                'Mehndi', 'Nikah / Wedding', 'Eid', 'Birthday',
+                'Party', 'Everyday', 'Other'
+              ].map(x => <option key={x}>{x}</option>)}
+            </select>
+          </label>
+
+          <label>Preferred colour
+            <select required value={values.color}
+              onChange={e => update('color', e.target.value)}>
+              <option value="">Choose a colour</option>
+              {[...Object.keys(colors), 'Other'].map(x =>
+                <option key={x}>{x}</option>
+              )}
+            </select>
+          </label>
+        </>
+      )}
+
+      <label>
+        {custom ? 'Describe your design' : 'Your message'}
+        <textarea required minLength="5" rows="5"
+          value={values.message}
+          onChange={e => update('message', e.target.value)}
+          placeholder="Write your message here..."
+        />
+      </label>
+
+      <button type="submit" className="button">
+        Prepare message
+      </button>
+
+      {prepared && (
+        <WhatsAppButton
+          message={message}
+          label="Send message on WhatsApp"
+        />
+      )}
     </form>
   );
 }
@@ -530,7 +619,7 @@ Address: ${customer.address}`;
             <div>
               <h3>{item.product.name}</h3>
               <p>{item.color} · {item.note}</p>
-              <p className="price">{money(item.product.price)}</p>
+              <PriceDisplay price={item.product.price} compact />
               <div className="quantity-control">
                 <button onClick={() => setCart(cart.map((x, i) =>
                   i === index ? { ...x, qty: Math.max(1, x.qty - 1) } : x
@@ -579,7 +668,6 @@ function Contact() {
       <div className="contact-grid">
         <div>
           <h2>Say hello.</h2>
-          <p>We'd love to help you find or create the perfect piece.</p>
           <p>
             <Mail size={17} />
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
@@ -587,14 +675,14 @@ function Contact() {
           <p>
             <Instagram size={17} />
             {SITE.instagram ? (
-              <a href={SITE.instagram}>Instagram</a>
+              <a href={SITE.instagram}>Instagram: @bloomandpearls</a>
             ) : (
-              'Instagram link coming soon'
+              'Instagram: @bloomandpearls'
             )}
           </p>
           <WhatsAppButton
             message="Hello Bloom Pearls, I have a question."
-            label="Chat with us"
+            label="Chat on WhatsApp"
           />
         </div>
         <OrderForm />
@@ -715,11 +803,30 @@ const navigation = [
   ['contact', 'Contact']
 ];
 
+function CountryFlag({ code }) {
+  const Flag = flags[code];
+  return Flag ? <Flag className="worldwide-flag" /> : null;
+}
+
 function App() {
   const [hash, setHash] = useState(location.hash || '#/');
   const [menuOpen, setMenuOpen] = useState(false);
   const [cart, setCart] = useState(loadCart);
   const [toast, setToast] = useState('');
+  const [offerIndex, setOfferIndex] = useState(0);
+
+  const offers = [
+    '✿ FREE DELIVERY ON ORDERS ABOVE RS. 2,000 ✿',
+    '✿ BIGGEST DISCOUNT EVER — FLAT 20% OFF ✿'
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setOfferIndex(current => (current === 0 ? 1 : 0));
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const onHash = () => {
@@ -775,38 +882,288 @@ function App() {
 
   return (
     <>
-      <div className="top-strip">
-        <div className="offer-slider">
-          <div className="offer-track">
-            <div className="offer-line">✿ BIGGEST DISCOUNT EVER — FLAT 20% OFF ✿</div>
-            <div className="offer-line">✿ FREE DELIVERY ON ORDERS ABOVE RS. 2,000 ✿</div>
-            <div className="offer-line">✿ MAKE EVERY MOMENT SPECIAL — SHOP YOUR FAVOURITES ✿</div>
-            <div className="offer-line">✿ HANDCRAFTED FLORAL BEAUTY — MADE JUST FOR YOU ✿</div>
-            <div className="offer-line">✿ LIMITED-TIME OFFER — DON'T MISS OUT! ✿</div>
-          </div>
-        </div>
+      <style>{`
+        .offer-strip {
+          min-height: 38px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 8px 16px;
+          background: #5b263d;
+          color: #fffaf5;
+          text-align: center;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 1.35px;
+          overflow: hidden;
+        }
+        .offer-strip span {
+          display: block;
+          animation: bloomOfferFade .45s ease both;
+        }
+        @keyframes bloomOfferFade {
+          from { opacity: 0; transform: translateY(5px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        .site-header.bloom-header {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 13px;
+          padding: 17px 24px 14px;
+          background: #fbf6f0;
+          border-bottom: 1px solid rgba(91, 38, 61, .16);
+        }
+        .bloom-header .brand-logo {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 3px;
+          margin: 0;
+          text-decoration: none;
+          color: #54263b;
+        }
+        .bloom-header .brand-logo img {
+          width: 58px;
+          height: 58px;
+          object-fit: contain;
+        }
+        .bloom-header .brand-logo > span {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          color: #54263b;
+          font-family: 'Cormorant Garamond', Georgia, serif;
+          font-size: 34px;
+          font-weight: 700;
+          line-height: .95;
+          letter-spacing: 1px;
+        }
+        .bloom-header .brand-logo small {
+          margin-top: 7px;
+          color: #765363;
+          font-family: 'DM Sans', Arial, sans-serif;
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 3px;
+        }
+        .bloom-header .main-nav {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: clamp(16px, 2.5vw, 35px);
+          width: 100%;
+        }
+        .bloom-header .main-nav a {
+          color: #432333;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: .45px;
+          text-decoration: none;
+          text-transform: uppercase;
+          transition: color .2s ease;
+        }
+        .bloom-header .main-nav a:hover {
+          color: #a34f77;
+        }
+        .bloom-header .header-bag {
+          position: absolute;
+          right: 30px;
+          top: 27px;
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          color: #54263b;
+          text-decoration: none;
+          font-weight: 700;
+        }
+        .bloom-header .mobile-menu {
+          display: none;
+          position: absolute;
+          left: 20px;
+          top: 28px;
+          border: 0;
+          background: transparent;
+          color: #54263b;
+          cursor: pointer;
+        }
+
+        .worldwide-strip {
+          width: 100%;
+          overflow: hidden;
+          padding: 11px 0;
+          background: #eadbd7;
+          border-bottom: 1px solid rgba(91, 38, 61, .12);
+        }
+        .worldwide-track {
+          display: flex;
+          width: max-content;
+          animation: bloom-worldwide-scroll 42s linear infinite;
+        }
+        .worldwide-strip:hover .worldwide-track {
+          animation-play-state: paused;
+        }
+        .worldwide-line {
+          display: flex;
+          flex: 0 0 auto;
+          align-items: center;
+          gap: 35px;
+          padding-right: 35px;
+        }
+        .worldwide-country {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          white-space: nowrap;
+          color: #432333;
+          font-size: 12px;
+          font-weight: 800;
+          letter-spacing: .65px;
+          text-transform: uppercase;
+        }
+        .worldwide-flag {
+          width: 23px;
+          height: 17px;
+          object-fit: cover;
+          border-radius: 2px;
+          box-shadow: 0 1px 3px rgba(0,0,0,.2);
+        }
+        @keyframes bloom-worldwide-scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+
+        @media (max-width: 760px) {
+          .offer-strip {
+            min-height: 36px;
+            font-size: 10px;
+            letter-spacing: .7px;
+          }
+          .site-header.bloom-header {
+            min-height: 105px;
+            padding: 12px 58px 13px;
+            gap: 9px;
+          }
+          .bloom-header .brand-logo img {
+            width: 43px;
+            height: 43px;
+          }
+          .bloom-header .brand-logo > span {
+            font-size: 27px;
+          }
+          .bloom-header .brand-logo small {
+            font-size: 7px;
+            letter-spacing: 2px;
+          }
+          .bloom-header .mobile-menu {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            left: 15px;
+            top: 29px;
+          }
+          .bloom-header .header-bag {
+            right: 16px;
+            top: 29px;
+          }
+          .bloom-header .main-nav {
+            display: none;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+            width: 100%;
+            padding: 5px 0 0;
+          }
+          .bloom-header .main-nav.open {
+            display: flex;
+          }
+          .bloom-header .main-nav a {
+            padding: 12px 8px;
+            border-top: 1px solid rgba(91, 38, 61, .12);
+            text-align: center;
+            font-size: 11px;
+          }
+          .worldwide-strip {
+            padding: 9px 0;
+          }
+          .worldwide-line {
+            gap: 24px;
+            padding-right: 24px;
+          }
+          .worldwide-country {
+            font-size: 10px;
+          }
+        }
+      `}</style>
+
+      <div className="offer-strip">
+        <span key={offerIndex}>{offers[offerIndex]}</span>
       </div>
 
-      <header className="site-header">
+      <header className="site-header bloom-header">
         <a className="brand-logo" href="#/">
           <img src={logoSmall} alt="Bloom Pearls" />
-          <span>Bloom<small>PEARLS & FLORALS</small></span>
+          <span>Bloom<small>PEARLS &amp; FLORALS</small></span>
         </a>
 
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button
+          className="mobile-menu"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+        >
           {menuOpen ? <X /> : <Menu />}
         </button>
 
         <nav className={menuOpen ? 'main-nav open' : 'main-nav'}>
           {navigation.map(([url, label]) => (
-            <a key={label} href={`#/${url}`} onClick={() => setMenuOpen(false)}>{label}</a>
+            <a key={label} href={`#/${url}`} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
           ))}
         </nav>
 
         <a className="header-bag" href="#/cart" aria-label={`Shopping bag with ${count} items`}>
-          <ShoppingBag size={20} /><span>{count}</span>
+          <ShoppingBag size={20} />
+          <span>{count}</span>
         </a>
       </header>
+
+      <div className="worldwide-strip" aria-label="Countries">
+        <div className="worldwide-track">
+          {[0, 1].map(copy => (
+            <div className="worldwide-line" key={copy}>
+              {[
+                ['PK', 'Pakistan'],
+                ['AE', 'UAE'],
+                ['SA', 'Saudi Arabia'],
+                ['GB', 'UK'],
+                ['US', 'USA'],
+                ['CA', 'Canada'],
+                ['AU', 'Australia'],
+                ['QA', 'Qatar'],
+                ['KW', 'Kuwait'],
+                ['OM', 'Oman'],
+                ['BH', 'Bahrain'],
+                ['DE', 'Germany'],
+                ['FR', 'France'],
+                ['IT', 'Italy'],
+                ['NL', 'Netherlands']
+              ].map(([code, country]) => (
+                <span className="worldwide-country" key={`${copy}-${code}`}>
+                  <CountryFlag code={code} />
+                  {country}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       <main key={hash}>{content}</main>
 
@@ -837,7 +1194,7 @@ function App() {
           </div>
           <div><h3>Explore</h3>{navigation.map(([url, label]) => <a key={label} href={`#/${url}`}>{label}</a>)}</div>
           <div><h3>Collections</h3>{cats.slice(0, 4).map((cat, i) => <a key={cat} href={`#/shop/${i}`}>{cat}</a>)}</div>
-          <div><h3>Get in touch</h3><a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.instagram && <a href={SITE.instagram}>Instagram</a>}<p>Made with care, just for you.</p></div>
+          <div><h3>Get in touch</h3><a href={`mailto:${SITE.email}`}>{SITE.email}</a>{SITE.instagram && <a href={SITE.instagram}>Instagram: @bloomandpearls</a>}<p>Made with care, just for you.</p></div>
         </div>
         <div className="footer-bottom">© {new Date().getFullYear()} Bloom Pearls. All rights reserved.</div>
       </footer>

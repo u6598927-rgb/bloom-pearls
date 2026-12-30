@@ -1677,4 +1677,524 @@ b {
 
 .hero-premium .eyebrow {
   font-weight: 800 !important;
+} /* ===== BLOOM PEARLS FINAL DESIGN FIXES ===== */
+
+/* Darker text on light backgrounds */
+:root {
+  --dark: #32151D;
+  --muted: #59434A;
+}
+
+.page-section p,
+.product-info p,
+.section-heading p,
+.story-content p,
+.editorial-copy p,
+.contact-grid p,
+.faq-list details p {
+  color: #49343B;
+}
+
+.category-card,
+.category-card > span {
+  color: #32151D;
+}
+
+/* Category images remain separate and clear */
+.category-card .product-image {
+  width: 82px;
+  height: 82px;
+  min-height: 82px;
+  flex: 0 0 82px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Keep discount badge fully visible */
+.hero.hero-premium {
+  overflow: visible;
+}
+
+.hero-premium .hero-visual {
+  overflow: visible;
+  z-index: 2;
+}
+
+.hero-premium .hero-frame {
+  overflow: hidden;
+}
+
+.hero-premium .discount-stamp {
+  right: 12px;
+  top: 18px;
+  bottom: auto;
+  width: 125px;
+  height: 125px;
+  z-index: 5;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.hero-premium .discount-stamp span {
+  color: #4A0016 !important;
+  font-size: 36px !important;
+}
+
+.hero-premium .discount-stamp strong {
+  color: #4A0016 !important;
+  font-size: 23px !important;
+}
+
+.hero-premium .discount-stamp small {
+  color: #4A0016 !important;
+  font-size: 8px !important;
+}
+
+/* WhatsApp floating button */
+.floating-whatsapp {
+  position: fixed;
+  right: 18px;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 17px;
+  border-radius: 50px;
+  background: #25D366 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.22);
+}
+
+.floating-whatsapp:hover {
+  background: #1DA851 !important;
+}
+
+@media (max-width: 650px) {
+  .hero-premium .hero-visual {
+    width: min(88%, 360px);
+  }
+
+  .hero-premium .discount-stamp {
+    width: 100px;
+    height: 100px;
+    right: 5px;
+    top: 12px;
+  }
+
+  .hero-premium .discount-stamp span {
+    font-size: 29px !important;
+  }
+
+  .hero-premium .discount-stamp strong {
+    font-size: 19px !important;
+  }
+
+  .hero-premium .discount-stamp small {
+    font-size: 7px !important;
+  }
+
+  .floating-whatsapp {
+    right: 12px;
+    bottom: 12px;
+    padding: 11px 13px;
+    font-size: 12px;
+  }
+}/* ===== BLOOM PEARLS - RICH WARM BACKGROUND ===== */
+
+:root {
+  --ivory: #F1E3D2;
+  --cream: #E8D5C0;
+  --blush: #D9B8B8;
+  --plum: #65001F;
+  --mauve: #8B1739;
+  --gold: #B99550;
+  --dark: #390013;
+  --muted: #59434A;
+  --white: #FFF9ED;
+}
+
+/* Main website background */
+body {
+  background: #F1E3D2 !important;
+  color: #390013 !important;
+}
+
+/* Sections */
+main,
+.page-section,
+.collection-section,
+.story-section {
+  background-color: #F1E3D2;
+}
+
+/* Soft darker cards */
+.category-card,
+.product-card,
+.custom-order-card {
+  background-color: #F7EBDD;
+}
+
+/* Make faded text readable */
+p,
+.section-heading p,
+.hero-description,
+.story-content p {
+  color: #59434A !important;
+}
+
+/* Keep dark burgundy headings */
+h1, h2, h3, h4 {
+  color: #65001F;
+}
+
+/* Custom order panel */
+.custom-order-section,
+.custom-order-card {
+  background-color: #EAD8C7;
+}/* ===== BLOOM PEARLS - BOLDER TYPOGRAPHY ===== */
+
+body {
+  font-weight: 600 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* All headings */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 800 !important;
+  color: #65001F !important;
+}
+
+/* Paragraphs and general text */
+p,
+li,
+label,
+input,
+textarea,
+select {
+  font-weight: 600 !important;
+}
+
+/* Navigation */
+.main-nav a,
+.nav-links a,
+.mobile-menu a {
+  font-weight: 700 !important;
+}
+
+/* Buttons */
+button,
+.button,
+.hero-shop-button,
+.hero-whatsapp,
+.floating-whatsapp {
+  font-weight: 800 !important;
+}
+
+/* Product names and prices */
+.product-card h3,
+.product-card h4,
+.product-price,
+.price {
+  font-weight: 800 !important;
+}
+
+/* Section headings */
+.section-heading h2,
+.hero-premium h1 {
+  font-weight: 800 !important;
+}
+
+/* Small labels */
+.eyebrow,
+.hero-benefit strong,
+.category-card span {
+  font-weight: 800 !important;
+}
+
+/* Improve paragraph readability */
+p {
+  color: #49343B !important;
+  line-height: 1.7;
+} /* PREMIUM PRICE DESIGN */
+.price-display {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.price-current {
+  color: #65001F !important;
+  font-size: 27px;
+  font-weight: 900 !important;
+  letter-spacing: -0.8px;
+}
+
+.price-discount {
+  background: #65001F;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.price-compact .price-current {
+  font-size: 21px;
+}
+
+.price-compact .price-discount {
+  font-size: 9px;
+  padding: 5px 7px;
+}
+
+@media (max-width: 600px) {
+  .price-current {
+    font-size: 23px;
+  }
+
+  .price-compact .price-current {
+    font-size: 19px;
+  }
+}
+/* BLOOM PEARLS — PREMIUM TEXT COLOURS */
+:root {
+  --text-primary: #65001F;
+  --text-secondary: #76515E;
+}
+
+body {
+  color: var(--text-primary);
+}
+
+.contact-grid h2,
+.contact-grid p,
+.contact-grid a,
+.contact-grid label,
+.contact-grid .form-label {
+  color: var(--text-primary);
+}
+
+.contact-grid input,
+.contact-grid textarea {
+  color: var(--text-primary);
+}
+
+.contact-grid input::placeholder,
+.contact-grid textarea::placeholder {
+  color: var(--text-secondary);
+} /* FIX: TEXT VISIBILITY ON DARK BACKGROUNDS */
+
+/* Hero section */
+.hero-copy,
+.hero-copy h1,
+.hero-copy p,
+.hero-copy .hero-description,
+.hero-copy .hero-note,
+.hero-copy .hero-colour-note,
+.hero-copy .hero-benefit,
+.hero-copy .hero-benefit strong,
+.hero-copy .hero-benefit span {
+  color: #FFF7E8 !important;
+}
+
+/* Footer text */
+.site-footer,
+.site-footer h2,
+.site-footer h3,
+.site-footer p,
+.site-footer a,
+.site-footer span {
+  color: #FFF7E8 !important;
+}
+
+/* Contact WhatsApp button */
+.contact-grid .button,
+.contact-grid button.button,
+.contact-grid .button-outline {
+  color: #FFFFFF !important;
+}
+
+/* Button text visibility */
+.button,
+.quick-add {
+  font-weight: 800 !important;
+} 
+/* ===== BLOOM PEARLS PREMIUM PRICE DESIGN ===== */
+
+.price-display {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  min-width: 0;
+}
+
+.price-current {
+  display: inline-block;
+  color: #65001F !important;
+  font-size: 28px;
+  font-weight: 900 !important;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.price-discount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #65001F;
+  color: #FFFFFF !important;
+  padding: 6px 10px;
+  border: 1px solid #65001F;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 900 !important;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgba(101, 0, 31, 0.14);
+}
+
+.price-compact {
+  gap: 7px;
+  margin: 8px 0;
+}
+
+.price-compact .price-current {
+  font-size: 21px;
+}
+
+.price-compact .price-discount {
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+@media (max-width: 600px) {
+  .price-display {
+    gap: 7px;
+  }
+
+  .price-current {
+    font-size: 23px;
+  }
+
+  .price-compact .price-current {
+    font-size: 19px;
+  }
+}
+/* COUNTRY CODE PHONE FIELD */
+
+.phone-input-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.country-code-select {
+  width: 48%;
+  min-width: 0;
+  padding: 12px 8px;
+  border: 1px solid #B99550;
+  border-radius: 8px;
+  background: #FFF9ED;
+  color: #65001F;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.phone-input-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* CENTER NAME INPUT */
+
+.order-form label:first-child input {
+  text-align: center;
+} css
+/* BLOOM PEARLS - WORLDWIDE DELIVERY TOP STRIP */
+
+.top-strip {
+  width: 100%;
+  overflow: hidden;
+  background: #5E1F4B;
+  color: #FFF9ED;
+  padding: 11px 0;
+  white-space: nowrap;
+}
+
+.worldwide-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.worldwide-track {
+  display: flex;
+  width: max-content;
+  animation: worldwide-scroll 45s linear infinite;
+}
+
+.worldwide-line {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-right: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+@keyframes worldwide-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worldwide-track {
+    animation: none;
+  }
+} css/* WORLDWIDE STRIP - DARK & CLEAR TEXT FIX */
+
+.top-strip {
+  background: #F3E3D5 !important;
+  padding: 12px 0 !important;
+}
+
+.worldwide-line {
+  color: #32151D !important;
+  font-size: 15px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1px !important;
+  text-shadow: 0 0 0.5px #32151D;
+  gap: 32px !important;
+}
+
+.worldwide-line span {
+  color: #32151D !important;
+  font-weight: 900 !important;
+}
+
+.worldwide-track {
+  animation-duration: 45s !important;
+}
+
+@media (max-width: 600px) {
+  .worldwide-line {
+    font-size: 13px !important;
+    font-weight: 900 !important;
+    gap: 22px !important;
+  }
 }
