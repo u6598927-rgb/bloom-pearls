@@ -2197,4 +2197,29 @@ body {
     font-weight: 900 !important;
     gap: 22px !important;
   }
+} /* MOBILE PRODUCT PAGE FIX */
+@media (max-width: 768px) {
+
+  .product-gallery {
+    width: 100%;
+    position: relative;
+    margin-bottom: 25px;
+  }
+
+  .product-info {
+    width: 100%;
+    position: relative;
+    top: auto;
+    margin-top: 20px;
+  }
+
+  .product-gallery img {
+    max-width: 100%;
+  }
+
+  .product-info h1 {
+    position: relative;
+    margin-top: 20px;
+    line-height: 1.15;
+  }
 }
