@@ -171,12 +171,12 @@ function Home({ add }) {
       <section className="hero hero-premium">
         <div className="hero-visual">
           <div className="hero-frame">
-  <img
-  src={`${import.meta.env.BASE_URL}front-banner.webp`}
-  alt="Bloom Pearls Floral Jewellery"
-  className="product-image"
-/>
-</div>
+            <img
+              className="product-image"
+              src={`${import.meta.env.BASE_URL}products/front-banner.jpg.webp`}
+              alt="Bloom Pearls Floral Jewellery"
+            />
+          </div>
 
           <div className="hero-stamp discount-stamp">
             <span>20%</span>
@@ -827,7 +827,7 @@ function App() {
   useEffect(() => {
     const timer = window.setInterval(() => {
       setOfferIndex(current => (current === 0 ? 1 : 0));
-    }, 3000);
+    }, 5000);
 
     return () => window.clearInterval(timer);
   }, []);
