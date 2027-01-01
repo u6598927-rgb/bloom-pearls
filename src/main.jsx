@@ -171,8 +171,12 @@ function Home({ add }) {
       <section className="hero hero-premium">
         <div className="hero-visual">
           <div className="hero-frame">
-            <ProductImage product={products[0]} />
-          </div>
+  <img
+    src={`${import.meta.env.BASE_URL}front-banner.jpg`}
+    alt="Bloom Pearls Floral Jewellery"
+    className="product-image"
+  />
+</div>
 
           <div className="hero-stamp discount-stamp">
             <span>20%</span>
