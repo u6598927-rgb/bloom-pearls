@@ -2222,4 +2222,55 @@ body {
     margin-top: 20px;
     line-height: 1.15;
   }
+} /* FINAL PRODUCT PAGE MOBILE FIX */
+@media screen and (max-width: 650px) {
+
+  .product-detail {
+    display: flex !important;
+    flex-direction: column !important;
+    width: calc(100% - 32px) !important;
+    gap: 28px !important;
+    margin: 25px auto 45px !important;
+  }
+
+  .detail-gallery {
+    display: block !important;
+    width: 100% !important;
+    position: relative !important;
+    margin: 0 !important;
+  }
+
+  .detail-gallery > .product-image {
+    width: 100% !important;
+    height: 330px !important;
+    min-height: 330px !important;
+    object-fit: cover !important;
+  }
+
+  .detail-thumbs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+
+  .detail-copy {
+    display: block !important;
+    width: 100% !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .detail-copy .eyebrow,
+  .detail-copy h1 {
+    position: static !important;
+    display: block !important;
+  }
+
+  .detail-copy h1 {
+    font-size: 2.8rem !important;
+    line-height: 1.1 !important;
+    margin: 12px 0 !important;
+  }
 }
