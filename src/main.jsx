@@ -172,10 +172,10 @@ function Home({ add }) {
         <div className="hero-visual">
           <div className="hero-frame">
   <img
-    src={`${import.meta.env.BASE_URL}front-banner.jpg`}
-    alt="Bloom Pearls Floral Jewellery"
-    className="product-image"
-  />
+  src={`${import.meta.env.BASE_URL}front-banner.webp`}
+  alt="Bloom Pearls Floral Jewellery"
+  className="product-image"
+/>
 </div>
 
           <div className="hero-stamp discount-stamp">
