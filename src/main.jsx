@@ -753,16 +753,70 @@ function CollectionPage({ groupSlug, sectionIndex, add }) {
     ? null
     : group.sections[Number(sectionIndex)];
 
-  const filtered = selected
-    ? selected.startsWith('All ')
-      ? products.filter(p => p.cat === group.title || p.collection === group.title)
-      : products.filter(p =>
-          p.subcategory === selected &&
-          (p.cat === group.title || p.collection === group.title)
-        )
-    : products.filter(p =>
-        p.cat === group.title || p.collection === group.title
+ const filtered = (() => {
+  const all = products;
+
+  if (!selected) {
+    if (groupSlug === 'fresh') {
+      return all.filter(p =>
+        [cats[0], cats[1], cats[3]].includes(p.cat)
       );
+    }
+
+    if (groupSlug === 'artificial') {
+      return all.filter(p =>
+        [cats[0], cats[1], cats[3], cats[4]].includes(p.cat)
+      );
+    }
+
+    if (groupSlug === 'wedding') {
+      return all.filter(p =>
+        /bridal|kaleera|bouquet|wedding|garland/i.test(p.name)
+      );
+    }
+
+    return all;
+  }
+
+  if (/gajra/i.test(selected)) {
+    return all.filter(p => /gajra/i.test(p.name));
+  }
+
+  if (/earrings|tikka/i.test(selected)) {
+    return all.filter(p =>
+      /earring|tikka/i.test(p.name) || p.art === 'earrings'
+    );
+  }
+
+  if (/hair accessories/i.test(selected)) {
+    return all.filter(p =>
+      /hair|clip/i.test(p.name) || p.cat === cats[3]
+    );
+  }
+
+  if (/kaleera/i.test(selected)) {
+    return all.filter(p => /kaleera/i.test(p.name));
+  }
+
+  if (/garland|malla/i.test(selected)) {
+    return all.filter(p => /garland|malla/i.test(p.name));
+  }
+
+  if (/bridal|wedding|nikah/i.test(selected)) {
+    return all.filter(p =>
+      /bridal|wedding|nikah|kaleera|bouquet/i.test(p.name)
+    );
+  }
+
+  if (/jewellery|jewelry|collection|premium|budget/i.test(selected)) {
+    return all.filter(p =>
+      [cats[1], cats[2], cats[4]].includes(p.cat) ||
+      p.art === 'set'
+    );
+  }
+
+  return [];
+})();
 
   return (
     <section className="page-section inner-page">

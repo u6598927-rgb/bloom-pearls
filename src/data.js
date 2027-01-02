@@ -339,10 +339,62 @@ export const products = [
     'A decorative rose-inspired handbag.',
     img('rose handbag.jpeg')),
 
+ 
   p('orange-pink-display', 'Orange Pink Floral Display', cats[5], 'set', 'Red',
     'A colorful floral display for special occasions.',
-    img('orange-pink-floral-jewellery-pieces.jpeg'))
+    img('orange-pink-floral-jewellery-pieces.jpeg')),
+
+  // NEW 12 PRODUCTS
+
+  p('blue-flower-earrings', 'Blue Flower Earrings', cats[1], 'earrings', 'Blush',
+    'Beautiful handmade blue floral earrings.',
+    img('blue-flower-earrings.jpg')),
+
+  p('burgundy-potli', 'Burgundy Floral Potli Bag', cats[5], 'bag', 'Plum',
+    'A beautiful burgundy floral potli bag.',
+    img('burgundy-flower-potli-bag.jpg')),
+
+  p('maroon-hair-gajra', 'Maroon Flower Hair Gajra', cats[3], 'set', 'Plum',
+    'Elegant maroon floral hair gajra.',
+    img('maroon-flower-hair-gajra.jpg')),
+
+  p('multicolor-earrings', 'Multicolor Flower Earrings', cats[1], 'earrings', 'Red',
+    'Colorful handmade floral earrings.',
+    img('multicolor-flower-earrings.jpg')),
+
+  p('olive-potli', 'Olive Green Floral Potli', cats[5], 'bag', 'Plum',
+    'An olive green floral potli bag.',
+    img('olive-green-flower-potli-bag.jpg')),
+
+  p('pink-rose-clips', 'Pink Rose Hair Clips', cats[3], 'clip', 'Blush',
+    'Pretty pink rose hair clips.',
+    img('pink-rose-hair-clips.jpg')),
+
+  p('pink-rose-strings', 'Pink Rose Hair Strings', cats[3], 'set', 'Blush',
+    'Delicate pink rose hair strings.',
+    img('pink-rose-hair-strings.jpg')),
+
+  p('pink-pearl-accessory', 'Pink Rose Pearl Hair Accessory', cats[4], 'clip', 'Blush',
+    'Pink rose and pearl hair accessory.',
+    img('pink-rose-pearl-hair-accessory.jpg')),
+
+  p('red-rose-gajra-round', 'Red Rose Round Gajra', cats[0], 'ring', 'Red',
+    'Traditional round red rose gajra.',
+    img('red-rose-gajra-round.jpg')),
+
+  p('red-rose-gajra-worn', 'Red Rose Gajra Style', cats[0], 'ring', 'Red',
+    'A beautiful red rose gajra style.',
+    img('red-rose-gajra-worn.jpg')),
+
+  p('red-rose-gajra-new', 'Red Rose Floral Gajra', cats[0], 'ring', 'Red',
+    'Handmade red rose floral gajra.',
+    img('red-rose-gajra.jpg')),
+
+  p('red-rose-hair-clips', 'Red Rose Hair Clips Set', cats[3], 'clip', 'Red',
+    'A lovely set of red rose hair clips.',
+    img('red-rose-hair-clips-set.jpg'))
 ];
+
 
 export const faqs = [
   [
